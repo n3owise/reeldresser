@@ -1,0 +1,13 @@
+{
+  "name": "reeldresser",
+  "description": "Eleven motion-design styles for talking-head videos",
+  "owner": { "name": "n3owise", "url": "https://github.com/n3owise" },
+  "plugins": [
+    {
+      "name": "reeldresser",
+      "source": "./",
+      "description": "Turn a talking-head video into a finished vertical reel in one of eleven motion-design styles.",
+      "category": "media"
+    }
+  ]
+}

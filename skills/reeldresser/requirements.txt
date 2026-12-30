@@ -1,0 +1,7 @@
+# Python 3.10 - 3.12. Installed into .venv by scripts/setup.sh.
+numpy>=1.26
+opencv-python-headless>=4.9
+Pillow>=10.3
+faster-whisper>=1.1.0
+# Cutout without Apple Vision (Linux, Windows, older Macs). Models are fetched on first use.
+rembg[cpu]>=2.0.60

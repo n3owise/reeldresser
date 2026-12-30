@@ -1,0 +1,39 @@
+# installed by setup.sh
+.venv/
+node_modules/
+matte_mac
+*.dSYM/
+
+# job folders and media: never commit footage
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.wav
+*.m4a
+colour/
+stills/
+job/
+jobs/
+reeldresser-work/
+clip.json
+words.json
+subject.json
+
+__pycache__/
+*.pyc
+*.onnx
+*.log
+.env
+.DS_Store
+
+.taste-skill/
+
+# the website lives on the gh-pages branch
+/docs/*
+!/docs/media/
+/docs/media/wall-*
+/docs/media/depth.webp
+/docs/media/before.webp
+/docs/media/montage.*

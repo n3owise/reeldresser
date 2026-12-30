@@ -1,0 +1,11 @@
+{
+  "name": "reeldresser",
+  "displayName": "Reeldresser",
+  "version": "1.0.0",
+  "description": "Turn a talking-head video into a finished vertical reel in one of eleven motion-design styles: big type behind the head, papercraft, chrome, glass, collage, neon, photo prints, studio sets, gold, retro posters and Swiss grids.",
+  "author": { "name": "n3owise", "url": "https://github.com/n3owise" },
+  "homepage": "https://github.com/n3owise/reeldresser",
+  "repository": "https://github.com/n3owise/reeldresser",
+  "license": "MIT",
+  "keywords": ["video", "talking-head", "captions", "reels", "kinetic-typography", "motion-graphics"]
+}
