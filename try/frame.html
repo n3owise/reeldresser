@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Live preview</title><style>html,body{margin:0;height:100%;background:#111;overflow:hidden}canvas{display:block;width:100%;height:100%;object-fit:contain}</style><canvas id="c" width="540" height="960" role="img" aria-label="Live preview"></canvas>
+<script type="module">
+// Runs a Reeldresser style live. The parent page sends {text,shuffle} and {run}.
+const id=new URLSearchParams(location.search).get('style'),say=(type,x={})=>parent.postMessage({from:'reel',type,id,...x},location.origin),k=id==='grid'?1:.5; // grid draws at full size only
+try{
+if(!/^[a-z]+$/.test(id))throw Error('unknown style');
+const[mod,P,meta,bin,fontList]=await Promise.all([import(`../engine/styles/${id}/style.js`),import('../engine/core/plan.js'),fetch('speaker.json').then(r=>r.json()),fetch('speaker.bin').then(r=>r.arrayBuffer()),0]);
+await Promise.all(Object.entries(mod.fonts||{}).map(async([n,f])=>{const x=new FontFace(n,`url(../engine/fonts/${f.split('/').pop()})`);await x.load();document.fonts.add(x)}));
+const roomPic=await createImageBitmap(await(await fetch('room.webp')).blob()),c=Object.assign(document.getElementById('c'),{width:1080*k,height:1920*k}),g=c.getContext('2d',{alpha:false}),N=meta.subject.count,cache=new Map();
+const idx=t=>{const n=Math.floor(Math.max(0,t)*25)%(2*N-2);return n<N?n:2*N-2-n};
+const speaker=t=>{const n=idx(t);if(!cache.has(n)){cache.set(n,createImageBitmap(new Blob([new Uint8Array(bin,meta.offsets[n],meta.offsets[n+1]-meta.offsets[n])],{type:'image/webp'})));if(cache.size>24)cache.delete(cache.keys().next().value)}else{const v=cache.get(n);cache.delete(n);cache.set(n,v)}return cache.get(n)};
+const time=text=>{let t=.3;return text.trim().split(/\s+/).slice(0,24).map((w,i)=>{const d=.15+.05*Math.min(12,w.length),o={i,w,s:t,e:t+d};t+=d+(/[.!?]$/.test(w)?.45:/[,;:]$/.test(w)?.25:.05);return o})};
+let st,dur=0,t0=0,run=false,busy=false,seq=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function build(text,turn){const me=++seq,W=time(text);if(!W.length||!W[0].w)return;const names=Object.keys(mod.layouts),r=turn%names.length,order=[...names.slice(r),...names.slice(0,r)],view={...mod,layouts:Object.fromEntries(order.map(n=>[n,mod.layouts[n]])),fullCaptions:mod.fullCaptions,transitions:mod.transitions};
+  const d=W.at(-1).e+1.4,raw=P.autoplan(W,view,id),scenes=P.resolve(raw,W,d,view),next=await mod.create({words:W,subject:{...meta.subject,count:Math.ceil(d*25)+50},clip:{...meta.clip,duration:d},plan:{...raw,scenes}});
+  if(me!==seq)return;st=next;dur=d;t0=performance.now();say('ready',{layouts:raw.scenes.map(s=>s.layout)});if(still||!run)paint(Math.max(0,scenes[0].end-.35))}
+async function paint(t){if(busy||!st)return;busy=true;const s=st;try{const p=await speaker(t);g.reset();g.setTransform(k,0,0,k,0,0);await s.draw(g,t,p,speaker,()=>createImageBitmap(roomPic))}catch(e){if(s===st){st=null;say('error',{text:e.message})}}busy=false}
+const loop=async()=>{if(run&&st&&!still)await paint(((performance.now()-t0)/1000)%dur);requestAnimationFrame(loop)};loop();
+addEventListener('message',async e=>{if(e.origin!==location.origin||e.source!==parent)return;const m=e.data||{};if('run'in m){run=m.run;if(run&&m.again)t0=performance.now()}if(typeof m.text==='string')try{await build(m.text,m.turn|0)}catch(x){say('error',{text:x.message})}});
+say('loaded')}catch(e){say('error',{text:e.message,fatal:true})}
+</script></html>
