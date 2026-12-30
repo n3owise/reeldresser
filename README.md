@@ -4,26 +4,59 @@
 
 # Reeldresser
 
-**Turn a talking video into a designed reel.** A free skill for Claude Code: give it a video of one person speaking, choose from eleven styles, and get a finished 1080x1920 MP4 with the original voice.
+**Turn a talking video into a designed reel.** Drop in a clip of one person speaking, choose from eleven looks, and get a finished 1080x1920 MP4 with the original voice. Free, on your own computer, with whichever AI agent you use.
 
-**[Watch all eleven styles on the website](https://n3owise.github.io/reeldresser/)** and switch between them while the clip plays.
+**[Try all eleven looks on the website](https://n3owise.github.io/reeldresser/)**, with your own words.
 
-## Install
+<img src="docs/media/studio.webp" width="100%" alt="Reeldresser Studio in a browser: the scenes of an edit planned by Codex, a button to make the video and a box to ask for changes">
 
-In Claude Code:
+## Get started
+
+Installing gives you **Studio**, a small app that opens in your browser. Add your video, pick a look, press Make. There are no commands to learn, and it sets itself up on the first run.
+
+**Claude Code**
 
 ```text
 /plugin marketplace add n3owise/reeldresser
 /plugin install reeldresser@reeldresser
 ```
 
-Then ask:
+**Codex**
 
-```text
-Use reeldresser on ~/Videos/talk.mp4, from 0:42 to 1:10, in the neon style
+```bash
+codex plugin marketplace add n3owise/reeldresser
+codex plugin add reeldresser@reeldresser
 ```
 
-Not sure which style? Ask for two or three to compare. The first run sets everything up, which takes a few minutes.
+**Antigravity, Cursor, Gemini CLI, OpenCode and other agents that read skills**
+
+```bash
+npx skills add n3owise/reeldresser
+```
+
+Then say **"Open Reeldresser"**.
+
+**No agent**
+
+```bash
+npx github:n3owise/reeldresser
+```
+
+## Any agent, or none
+
+Studio does the video work itself. It asks an agent for one thing: a short plan of the scenes and the words that go big. You choose who writes it:
+
+| Planner | What it needs |
+| :- | :- |
+| This chat | The agent you opened Studio from |
+| Claude Code, Codex, Antigravity, Gemini CLI, OpenCode | Installed and signed in |
+| Ollama or LM Studio | A local model running; nothing leaves your computer |
+| No agent | Nothing. A quick automatic plan |
+| Your own | `REELDRESSER_AGENT="command"` for any program that reads a prompt and prints an answer, or `REELDRESSER_MODEL_URL` for any OpenAI-compatible server |
+
+If a plan does not fit the style, Studio sends it back with the reason. If the agent fails, you still get the automatic edit.
+
+Tested end to end with Codex and with the chat option. The other connections use each tool's documented options but have had less testing, so please [report](https://github.com/n3owise/reeldresser/issues) anything odd.
 
 ## The styles
 
@@ -39,11 +72,11 @@ Together they hold 101 scene layouts and 71 transitions. The [style guide](skill
 
 1. **Listens.** Whisper writes the transcript with a time for every word.
 2. **Cuts out the speaker** in every frame, in full colour, so words and scenery can sit behind, around and in front of them.
-3. **Plans.** Claude picks the words that carry the point and chooses a layout for each thought. Everything on screen comes from what was said.
-4. **Checks.** Claude looks at still images and fixes problems before the final render.
+3. **Plans.** The agent picks the words that carry the point and a layout for each thought. Everything on screen comes from what was said.
+4. **Shows you every scene**, so you can ask for changes before the video is made.
 5. **Renders** every frame with canvas and WebGL in a headless browser. ffmpeg adds your original sound.
 
-Transcription, cutout and rendering run on your own computer and need no extra API keys. Claude reads the transcript and looks at a few still images to plan the edit; those go to Anthropic like anything else in a Claude Code session.
+Transcription, cutout and rendering run on your own computer. Your video is never uploaded. In Studio, a cloud agent receives only the words of the speech and your wishes. If you edit from the chat instead, the agent also looks at a few still images.
 
 ## Change it by asking
 
@@ -70,7 +103,7 @@ How to plan a good edit: [planning.md](skills/reeldresser/references/planning.md
 ## Requirements
 
 - macOS or Linux (Windows through [WSL](https://learn.microsoft.com/windows/wsl/install))
-- [Claude Code](https://code.claude.com/docs), ffmpeg, Node.js 18 or later, Python 3.10 or later
+- ffmpeg, Node.js 18 or later, Python 3.10 or later, and about 1.5 GB of disk space
 - A graphics chip helps: Neon, Chrome, Glass, Studio and Gold draw with WebGL. A 20-second reel took 3 to 7 minutes on an M2 MacBook
 
 On macOS: `brew install ffmpeg node python@3.12`
@@ -89,9 +122,8 @@ Stuck? See [troubleshooting](skills/reeldresser/references/troubleshooting.md) o
 
 ```bash
 git clone --depth 1 https://github.com/n3owise/reeldresser.git
-mkdir -p ~/.claude/skills
-cp -R reeldresser/skills/reeldresser ~/.claude/skills/
-bash ~/.claude/skills/reeldresser/scripts/setup.sh
+node reeldresser/skills/reeldresser/studio/server.mjs      # open Studio
+cp -R reeldresser/skills/reeldresser ~/.claude/skills/     # or your agent's skills folder
 ```
 
 ## Make your own style
@@ -100,4 +132,4 @@ A style is one folder in [`skills/reeldresser/styles`](skills/reeldresser/styles
 
 ## Licence
 
-[MIT](LICENSE) for the code. Fonts, tools and models are listed in [THIRD_PARTY.md](THIRD_PARTY.md). The demo footage is not covered by the licence. An independent project, not affiliated with Anthropic.
+[MIT](LICENSE) for the code. Fonts, tools and models are listed in [THIRD_PARTY.md](THIRD_PARTY.md). The demo footage is not covered by the licence. An independent project, not affiliated with Anthropic, OpenAI or Google.

@@ -1,0 +1,12 @@
+{
+  "name": "reeldresser",
+  "version": "1.1.0",
+  "description": "Turn a talking-head video into a designed vertical reel, on your computer, with any AI agent.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "reeldresser": "bin/reeldresser.mjs" },
+  "files": ["bin", "skills", "LICENSE", "THIRD_PARTY.md"],
+  "engines": { "node": ">=18" },
+  "homepage": "https://n3owise.github.io/reeldresser/",
+  "repository": "github:n3owise/reeldresser"
+}

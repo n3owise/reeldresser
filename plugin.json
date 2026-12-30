@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reeldresser",
+  "version": "1.1.0",
+  "description": "Turn a talking-head video into a finished vertical reel in one of eleven motion-design styles. Opens a visual studio on your computer: drop a video, pick a look, get an MP4.",
+  "author": {
+    "name": "n3owise",
+    "url": "https://github.com/n3owise"
+  },
+  "homepage": "https://n3owise.github.io/reeldresser/",
+  "repository": "https://github.com/n3owise/reeldresser",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "talking-head",
+    "captions",
+    "reels",
+    "kinetic-typography",
+    "motion-graphics"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Reeldresser",
+        "shortDescription": "Talking videos into reels",
+        "longDescription": "Reeldresser turns a clip of one person speaking into a finished 1080x1920 reel. It opens a small studio in your browser, running on your own computer: drop the video, choose one of eleven looks, and let the agent plan which words go big. It cuts out the speaker, times every word and draws the scenes. The original voice is kept and the video is not uploaded.\n\nFor creators, founders and teams who post talking videos. Works on macOS and Linux (Windows through WSL) and needs ffmpeg, Node 18+ and Python 3.10+. Works best with one person in one continuous shot.",
+        "developerName": "n3owise",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://n3owise.github.io/reeldresser/",
+        "supportURL": "https://github.com/n3owise/reeldresser/issues",
+        "defaultPrompt": [
+          "Open Reeldresser so I can make a reel.",
+          "Make a reel from my-video.mp4 in the neon style."
+        ],
+        "brandColor": "#FFD23F",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

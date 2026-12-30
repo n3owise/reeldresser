@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reeldresser Studio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/fonts/font.css"><link rel="stylesheet" href="/app.css"></head>
+<body><header><b class="logo">Reeldresser Studio</b><nav id="recent" aria-label="Your videos"></nav><button id="new" class="quiet" hidden>New video</button></header>
+<main>
+<section id="setup" hidden><div class="narrow"><h1>One-time setup</h1><p id="setup-text"></p><button class="go" id="setup-go">Set up</button><pre id="setup-log" tabindex="0"></pre></div></section>
+<section id="start" hidden><label id="drop"><input type="file" id="pick" accept="video/*,.mkv"><h1>Drop a video of someone talking</h1><p>One person, facing the camera, in one continuous shot. It stays on this computer.</p><span class="go">Choose a video</span><span id="up" role="status"></span></label><div id="parade" aria-hidden="true"></div></section>
+<section id="work" hidden>
+ <div class="stage"><div id="screen"></div><div id="film" role="group" aria-label="Scenes"></div></div>
+ <form class="panel" id="panel" autocomplete="off">
+  <p id="error" role="alert" hidden></p>
+  <div id="p-choose">
+   <fieldset><legend>Which part?</legend><div class="trim"><div id="trimbar"><i></i><input type="range" id="from" min="0" step="0.1" aria-label="Start"><input type="range" id="to" min="0" step="0.1" aria-label="End"></div><output id="trimtext"></output></div></fieldset>
+   <fieldset><legend>Choose a look</legend><div id="looks"></div><p id="lookinfo"></p></fieldset>
+   <fieldset><legend>Who plans the edit?</legend><div id="agents"></div><p class="hint" id="agenthint"></p></fieldset>
+   <label class="field">Anything special? <small>Optional</small><textarea id="wish" rows="2" maxlength="1500" placeholder="Make the numbers big. Keep it calm at the end."></textarea></label>
+   <details><summary>Speech options</summary><label class="field">Language<select id="lang"><option value="auto">Detect</option><option value="en">English</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="id">Indonesian</option></select></label><label class="field">Names and terms to spell right<input id="names" maxlength="300"></label><label class="check"><input type="checkbox" id="better"> Better transcript (downloads 1.6 GB once)</label></details>
+   <button class="go" id="make">Make my reel</button>
+  </div>
+  <div id="p-busy" hidden><h2 id="busy-note" role="status"></h2><progress id="busy-bar"></progress><p class="hint" id="busy-time"></p><button type="button" class="quiet" id="stop">Stop</button></div>
+  <div id="p-review" hidden>
+   <h2 id="review-title"></h2><p class="hint" id="by"></p>
+   <button type="button" class="go" id="render">Make the video</button><div id="done" hidden><a class="go" id="save" download>Save video</a><button type="button" class="quiet" id="show">Show in folder</button></div>
+   <label class="field">Change something<textarea id="change" rows="3" maxlength="1500" placeholder="Make “three weeks” bigger, and use a quieter first scene."></textarea></label><div id="agents2"></div><button type="button" class="second" id="apply">Apply the change</button>
+   <details><summary>Fix the words</summary><p class="hint">Correct misheard words. Each box is one word.</p><div id="words"></div><button type="button" class="second" id="savewords">Save the words</button></details>
+   <button type="button" class="quiet" id="other">Try another look</button>
+  </div>
+ </form></section>
+</main><script>window.K='{{TOKEN}}';window.STYLES={{STYLES}}</script><script src="/app.js"></script></body></html>

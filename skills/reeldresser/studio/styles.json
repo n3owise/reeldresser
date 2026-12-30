@@ -1,0 +1,90 @@
+[
+ {
+  "id": "headline",
+  "name": "Big word",
+  "look": "Giant condensed words behind the head, on a warm, softly lit wall.",
+  "good": "Strong claims, hooks, business and motivation. The safest first choice.",
+  "bg": "#e8452a",
+  "ink": "#1c0703"
+ },
+ {
+  "id": "neon",
+  "name": "Neon",
+  "look": "Glowing tubes and shop signs on a wet street at night.",
+  "good": "Nightlife, music, games, bold statements.",
+  "bg": "#1d1440",
+  "ink": "#ffd5ee"
+ },
+ {
+  "id": "papercraft",
+  "name": "Paper craft",
+  "look": "A layered world of cut paper that folds up around the speaker.",
+  "good": "Stories, history, education, anything warm.",
+  "bg": "#0f5c59",
+  "ink": "#fdeecb"
+ },
+ {
+  "id": "gala",
+  "name": "Gold",
+  "look": "A golden theatre stage with velvet curtains and footlights.",
+  "good": "Awards, luxury, finance, dramatic reveals.",
+  "bg": "#0c3a28",
+  "ink": "#f3d48b"
+ },
+ {
+  "id": "scrapbook",
+  "name": "Collage",
+  "look": "Torn paper, halftone photocopies and letters cut from magazines.",
+  "good": "Humour, culture, opinions, fast talkers.",
+  "bg": "#ff5aa8",
+  "ink": "#1c0612"
+ },
+ {
+  "id": "chrome",
+  "name": "Chrome",
+  "look": "Metal letters in a dark studio, with glass plates and light sweeps.",
+  "good": "Technology, cars, finance, product launches.",
+  "bg": "#1d3643",
+  "ink": "#e9f2f6"
+ },
+ {
+  "id": "retroposter",
+  "name": "Retro poster",
+  "look": "Every scene is a mid-century printed poster with its own drawing.",
+  "good": "Travel, food, history, playful explainers.",
+  "bg": "#ecba48",
+  "ink": "#2a1a0c"
+ },
+ {
+  "id": "aurora",
+  "name": "Glass",
+  "look": "Ribbons of light, frosted bars and lenses around the speaker.",
+  "good": "Calm and premium: software, design, health, reflection.",
+  "bg": "#bfe2d5",
+  "ink": "#0a2c28"
+ },
+ {
+  "id": "backdrop",
+  "name": "Studio",
+  "look": "A 3D photo studio with coloured lamps, paper rolls and foam letters.",
+  "good": "Creators, food, fashion, friendly brands.",
+  "bg": "#2b31b8",
+  "ink": "#ffffff"
+ },
+ {
+  "id": "darkroom",
+  "name": "Photo prints",
+  "look": "Contact sheets, grease pencil and prints in a red-lit darkroom.",
+  "good": "Documentary, interviews, portraits, craft.",
+  "bg": "#7c0e12",
+  "ink": "#ffeceb"
+ },
+ {
+  "id": "grid",
+  "name": "Swiss",
+  "look": "Flat colour, strict geometry and black-and-white halftone portraits.",
+  "good": "Ideas, numbers, design, clear arguments.",
+  "bg": "#dcdedd",
+  "ink": "#111214"
+ }
+]
