@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reeldresser: eleven motion styles for talking videos</title>
+<meta name="description" content="A free, open-source Claude Code skill. Give it a video of one person talking, pick one of eleven styles, and get a finished vertical reel.">
+<meta property="og:title" content="Reeldresser">
+<meta property="og:description" content="Eleven motion styles for talking videos. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://n3owise.github.io/reeldresser/">
+<meta property="og:image" content="https://n3owise.github.io/reeldresser/media/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top" id="top">
+  <nav aria-label="Main"><a class="name" href="#top">Reeldresser</a><a href="#styles">Styles</a><a href="#install">Install</a><a href="https://github.com/n3owise/reeldresser">GitHub</a></nav>
+  <div class="say">
+    <h1>Turn a talking video into a designed reel</h1>
+    <p>Reeldresser is a free skill for Claude Code. Give it a video of one person speaking, choose from eleven styles, and get a finished vertical video back.</p>
+    <a class="btn" href="#install">Install it free</a>
+  </div>
+  <figure class="reel" id="intro">
+    <video src="media/montage.mp4" poster="media/headline.webp" width="720" height="1280" autoplay muted loop playsinline aria-label="One clip of a man speaking into a microphone, changing through all eleven styles"></video>
+    <div class="ctl"><button type="button" data-play>Pause</button><button type="button" data-sound>Sound on</button></div>
+  </figure>
+</header>
+<main>
+<section class="before" aria-labelledby="h-before">
+  <h2 id="h-before">You bring the clip. It does the edit.</h2>
+  <figure class="raw"><video src="media/before.mp4" poster="media/before.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The original clip"></video><figcaption>The plain clip</figcaption></figure>
+  <figure class="out"><video src="media/papercraft.mp4" poster="media/papercraft.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="The same clip in the Paper craft style"></video><figcaption>The same moment in Paper craft</figcaption></figure>
+</section>
+
+<section class="stage" id="styles" aria-labelledby="h-styles">
+  <h2 id="h-styles">Same sentence, eleven styles</h2>
+  <p class="lead">Switch while it plays. The speech keeps going.</p>
+  <figure class="reel" id="player">
+    <video src="media/headline.mp4" poster="media/headline.webp" width="540" height="960" muted loop playsinline preload="none"></video>
+    <div class="ctl"><button type="button" data-play>Play</button><button type="button" data-sound>Sound on</button></div>
+  </figure>
+  <div class="about" aria-live="polite"><h3 id="s-name">Big word</h3><p id="s-look">Giant condensed words behind the head, on a warm, softly lit wall.</p><p><strong>Good for</strong> <span id="s-good">Strong claims, hooks, business and motivation. The safest first choice.</span></p></div>
+  <div class="pick" role="group" aria-label="Choose a style"><button type="button" data-style="headline" aria-pressed="true"><img src="media/headline.webp" width="270" height="480" alt="" loading="lazy"><span>Big word</span></button><button type="button" data-style="neon" aria-pressed="false"><img src="media/neon.webp" width="270" height="480" alt="" loading="lazy"><span>Neon</span></button><button type="button" data-style="papercraft" aria-pressed="false"><img src="media/papercraft.webp" width="270" height="480" alt="" loading="lazy"><span>Paper craft</span></button><button type="button" data-style="gala" aria-pressed="false"><img src="media/gala.webp" width="270" height="480" alt="" loading="lazy"><span>Gold</span></button><button type="button" data-style="scrapbook" aria-pressed="false"><img src="media/scrapbook.webp" width="270" height="480" alt="" loading="lazy"><span>Collage</span></button><button type="button" data-style="chrome" aria-pressed="false"><img src="media/chrome.webp" width="270" height="480" alt="" loading="lazy"><span>Chrome</span></button><button type="button" data-style="retroposter" aria-pressed="false"><img src="media/retroposter.webp" width="270" height="480" alt="" loading="lazy"><span>Retro poster</span></button><button type="button" data-style="aurora" aria-pressed="false"><img src="media/aurora.webp" width="270" height="480" alt="" loading="lazy"><span>Glass</span></button><button type="button" data-style="backdrop" aria-pressed="false"><img src="media/backdrop.webp" width="270" height="480" alt="" loading="lazy"><span>Studio</span></button><button type="button" data-style="darkroom" aria-pressed="false"><img src="media/darkroom.webp" width="270" height="480" alt="" loading="lazy"><span>Photo prints</span></button><button type="button" data-style="grid" aria-pressed="false"><img src="media/grid.webp" width="270" height="480" alt="" loading="lazy"><span>Swiss</span></button></div>
+  <div class="script"><h3>Every word is timed. Pick one to jump to it.</h3><p id="words"><button type="button" data-t="0.0">Mr.</button> <button type="button" data-t="0.3">Rakesh</button> <button type="button" data-t="0.6">Jhunjhunwala,</button> <button type="button" data-t="1.48">he</button> <button type="button" data-t="1.56">used</button> <button type="button" data-t="1.8">to</button> <button type="button" data-t="1.94">say</button> <button type="button" data-t="2.22">that</button> <button type="button" data-t="2.5">if</button> <button type="button" data-t="2.68">I</button> <button type="button" data-t="2.82">get</button> <button type="button" data-t="3.14">18%</button> <button type="button" data-t="3.82">return,</button> <button type="button" data-t="4.67">I&#x27;ll</button> <button type="button" data-t="4.84">treat</button> <button type="button" data-t="5.06">myself</button> <button type="button" data-t="5.38">as</button> <button type="button" data-t="5.6">a</button> <button type="button" data-t="5.66">king.</button> <button type="button" data-t="6.35">And</button> <button type="button" data-t="6.46">with</button> <button type="button" data-t="6.62">21%</button> <button type="button" data-t="7.4">return,</button> <button type="button" data-t="8.24">I&#x27;m</button> <button type="button" data-t="8.42">an</button> <button type="button" data-t="8.54">emperor.</button> <button type="button" data-t="9.2">So</button> <button type="button" data-t="9.4">even</button> <button type="button" data-t="9.74">he</button> <button type="button" data-t="10.02">understood</button> <button type="button" data-t="10.52">that</button> <button type="button" data-t="10.8">these</button> <button type="button" data-t="11.08">kind</button> <button type="button" data-t="11.28">of</button> <button type="button" data-t="11.46">returns</button> <button type="button" data-t="12.4">are</button> <button type="button" data-t="12.52">not</button> <button type="button" data-t="12.8">something</button> <button type="button" data-t="13.16">that</button> <button type="button" data-t="13.34">you</button> <button type="button" data-t="13.46">can</button> <button type="button" data-t="13.6">really</button> <button type="button" data-t="13.98">expect</button> <button type="button" data-t="14.44">on</button> <button type="button" data-t="14.74">a</button> <button type="button" data-t="15.34">long-term</button> <button type="button" data-t="15.72">basis.</button> <button type="button" data-t="16.76">And</button> <button type="button" data-t="16.84">if</button> <button type="button" data-t="16.98">you&#x27;re</button> <button type="button" data-t="17.1">getting,</button> <button type="button" data-t="17.42">you</button> <button type="button" data-t="17.48">should</button> <button type="button" data-t="17.62">be</button> <button type="button" data-t="17.74">really</button> <button type="button" data-t="17.98">happy,</button> <button type="button" data-t="18.85">but</button> <button type="button" data-t="18.92">otherwise</button> <button type="button" data-t="19.2">not</button> <button type="button" data-t="19.46">expect</button> <button type="button" data-t="19.84">it</button> <button type="button" data-t="20.04">as</button> <button type="button" data-t="20.24">such.</button></p></div>
+</section>
+
+<section class="depth" aria-labelledby="h-depth">
+  <h2 id="h-depth">The words go behind the head, not over the face</h2>
+  <img src="media/depth.webp" width="1080" height="1350" alt="The word KING in giant letters, partly hidden behind the speaker's head" loading="lazy">
+  <p>The speaker is cut out of every frame, so type, light and scenery can sit behind, around and in front of them. Face and body stay exactly as filmed.</p>
+</section>
+
+<section class="wall" aria-label="Frames from the styles"><div><img src="media/wall-1.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-2.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-3.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-4.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-5.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-6.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-7.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-8.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-9.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-10.webp" width="360" height="640" alt="" loading="lazy"><img src="media/wall-11.webp" width="360" height="640" alt="" loading="lazy"></div></section>
+
+<section class="table" aria-labelledby="h-table">
+  <h2 id="h-table">Eleven styles, 101 scene layouts, 71 transitions</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="h-table"><table><thead><tr><th scope="col">Style</th><th scope="col">Look</th><th scope="col">Good for</th><th scope="col" class="n">Layouts</th><th scope="col" class="n">Transitions</th></tr></thead><tbody><tr><th scope="row"><button type="button" class="link" data-show="headline">Big word</button><code>headline</code></th><td>Giant condensed words behind the head, on a warm, softly lit wall.</td><td>Strong claims, hooks, business and motivation. The safest first choice.</td><td class="n">10</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="neon">Neon</button><code>neon</code></th><td>Glowing tubes and shop signs on a wet street at night.</td><td>Nightlife, music, games, bold statements.</td><td class="n">8</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="papercraft">Paper craft</button><code>papercraft</code></th><td>A layered world of cut paper that folds up around the speaker.</td><td>Stories, history, education, anything warm.</td><td class="n">9</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="gala">Gold</button><code>gala</code></th><td>A golden theatre stage with velvet curtains and footlights.</td><td>Awards, luxury, finance, dramatic reveals.</td><td class="n">8</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="scrapbook">Collage</button><code>scrapbook</code></th><td>Torn paper, halftone photocopies and letters cut from magazines.</td><td>Humour, culture, opinions, fast talkers.</td><td class="n">9</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="chrome">Chrome</button><code>chrome</code></th><td>Metal letters in a dark studio, with glass plates and light sweeps.</td><td>Technology, cars, finance, product launches.</td><td class="n">9</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="retroposter">Retro poster</button><code>retroposter</code></th><td>Every scene is a mid-century printed poster with its own drawing.</td><td>Travel, food, history, playful explainers.</td><td class="n">11</td><td class="n">11</td></tr><tr><th scope="row"><button type="button" class="link" data-show="aurora">Glass</button><code>aurora</code></th><td>Ribbons of light, frosted bars and lenses around the speaker.</td><td>Calm and premium: software, design, health, reflection.</td><td class="n">9</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="backdrop">Studio</button><code>backdrop</code></th><td>A 3D photo studio with coloured lamps, paper rolls and foam letters.</td><td>Creators, food, fashion, friendly brands.</td><td class="n">9</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="darkroom">Photo prints</button><code>darkroom</code></th><td>Contact sheets, grease pencil and prints in a red-lit darkroom.</td><td>Documentary, interviews, portraits, craft.</td><td class="n">9</td><td class="n">6</td></tr><tr><th scope="row"><button type="button" class="link" data-show="grid">Swiss</button><code>grid</code></th><td>Flat colour, strict geometry and black-and-white halftone portraits.</td><td>Ideas, numbers, design, clear arguments.</td><td class="n">10</td><td class="n">6</td></tr></tbody></table></div>
+</section>
+
+<section class="change" aria-labelledby="h-change">
+  <h2 id="h-change">Change it by asking</h2>
+  <div><ul><li>Make the fourth scene calmer</li><li>Put ‘long-term’ behind the head</li><li>Show me this in Neon and in Swiss</li></ul>
+  <p>Claude edits a short plan and renders again. You can edit the same file by hand.</p></div>
+  <pre><code>{
+  "style": "neon",
+  "scenes": [
+    { "layout": "ribbon", "words": [0, 4], "big": [3] },
+    { "layout": "tunnel", "words": [5, 9], "big": [],
+      "trans": "headlights" }
+  ]
+}</code></pre>
+</section>
+
+<section class="fit" aria-labelledby="h-fit">
+  <h2 id="h-fit">Works best with</h2>
+  <ul><li>One person, facing the camera</li><li>One continuous shot, 15 to 40 seconds</li><li>Head and shoulders in view, clear of the background</li></ul>
+  <h2>Not made for</h2>
+  <ul><li>Group shots, or clips with cuts in them</li><li>Trimming pauses and mistakes: cut those first</li><li>Music and sound effects: it keeps your voice and adds nothing</li></ul>
+</section>
+
+<section class="install" id="install" aria-labelledby="h-install">
+  <h2 id="h-install">Install in Claude Code</h2>
+  <ol>
+    <li><p>Add the plugin</p><div class="cmd"><code>/plugin marketplace add n3owise/reeldresser</code><button type="button" data-copy>Copy</button></div><div class="cmd"><code>/plugin install reeldresser@reeldresser</code><button type="button" data-copy>Copy</button></div></li>
+    <li><p>Ask for a reel</p><div class="cmd"><code>Use reeldresser on my-video.mp4 in the neon style</code><button type="button" data-copy>Copy</button></div></li>
+  </ol>
+  <p>Needs macOS or Linux (Windows through WSL), ffmpeg, Node 18+ and Python 3.10+. The first run sets up the rest. Your video is processed on your own computer. Claude reads the transcript and a few still images to plan the edit.</p>
+</section>
+</main>
+<footer>
+  <p>Free and open source under the MIT licence. An independent project, not affiliated with Anthropic.</p>
+  <p><a href="https://github.com/n3owise/reeldresser">Code on GitHub</a> <a href="https://github.com/n3owise/reeldresser/issues">Report a problem</a></p>
+</footer>
+<script>const STYLES={"headline": {"name": "Big word", "look": "Giant condensed words behind the head, on a warm, softly lit wall.", "good": "Strong claims, hooks, business and motivation. The safest first choice.", "bg": "#e8452a", "ink": "#1c0703"}, "neon": {"name": "Neon", "look": "Glowing tubes and shop signs on a wet street at night.", "good": "Nightlife, music, games, bold statements.", "bg": "#1d1440", "ink": "#ffd5ee"}, "papercraft": {"name": "Paper craft", "look": "A layered world of cut paper that folds up around the speaker.", "good": "Stories, history, education, anything warm.", "bg": "#0f5c59", "ink": "#fdeecb"}, "gala": {"name": "Gold", "look": "A golden theatre stage with velvet curtains and footlights.", "good": "Awards, luxury, finance, dramatic reveals.", "bg": "#0c3a28", "ink": "#f3d48b"}, "scrapbook": {"name": "Collage", "look": "Torn paper, halftone photocopies and letters cut from magazines.", "good": "Humour, culture, opinions, fast talkers.", "bg": "#ff5aa8", "ink": "#1c0612"}, "chrome": {"name": "Chrome", "look": "Metal letters in a dark studio, with glass plates and light sweeps.", "good": "Technology, cars, finance, product launches.", "bg": "#1d3643", "ink": "#e9f2f6"}, "retroposter": {"name": "Retro poster", "look": "Every scene is a mid-century printed poster with its own drawing.", "good": "Travel, food, history, playful explainers.", "bg": "#ecba48", "ink": "#2a1a0c"}, "aurora": {"name": "Glass", "look": "Ribbons of light, frosted bars and lenses around the speaker.", "good": "Calm and premium: software, design, health, reflection.", "bg": "#bfe2d5", "ink": "#0a2c28"}, "backdrop": {"name": "Studio", "look": "A 3D photo studio with coloured lamps, paper rolls and foam letters.", "good": "Creators, food, fashion, friendly brands.", "bg": "#2b31b8", "ink": "#ffffff"}, "darkroom": {"name": "Photo prints", "look": "Contact sheets, grease pencil and prints in a red-lit darkroom.", "good": "Documentary, interviews, portraits, craft.", "bg": "#7c0e12", "ink": "#ffeceb"}, "grid": {"name": "Swiss", "look": "Flat colour, strict geometry and black-and-white halftone portraits.", "good": "Ideas, numbers, design, clear arguments.", "bg": "#dcdedd", "ink": "#111214"}};</script>
+<script src="site.js" defer></script>
+</body>
+</html>
